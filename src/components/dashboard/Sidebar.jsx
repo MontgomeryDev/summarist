@@ -1,0 +1,147 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import {
+  AiOutlineHome,
+  AiOutlineSearch,
+  AiOutlineSetting,
+  AiOutlineQuestionCircle,
+  AiOutlineLogin,
+} from "react-icons/ai";
+
+import { BsBookmark, BsPencil } from "react-icons/bs";
+
+const mainLinks = [
+  {
+    name: "For you",
+    href: "/for-you",
+    icon: AiOutlineHome,
+  },
+  {
+    name: "My Library",
+    href: "/library",
+    icon: BsBookmark,
+    disabled: true,
+  },
+  {
+    name: "Highlights",
+    icon: BsPencil,
+    disabled: true,
+  },
+  {
+    name: "Search",
+    icon: AiOutlineSearch,
+    disabled: true,
+  },
+];
+
+const bottomLinks = [
+  {
+    name: "Settings",
+    href: "/settings",
+    icon: AiOutlineSetting,
+  },
+  {
+    name: "Help & Support",
+    icon: AiOutlineQuestionCircle,
+    disabled: true,
+  },
+  {
+    name: "Login",
+    icon: AiOutlineLogin,
+  },
+];
+
+function SidebarLink({ item, pathname, closeSidebar }) {
+  const Icon = item.icon;
+  const isActive = pathname === item.href;
+
+  const className = `sidebar__link--wrapper ${
+    isActive ? "sidebar__link--active" : ""
+  } ${item.disabled ? "sidebar__link--disabled" : ""}`;
+
+  const content = (
+    <>
+      <div className="sidebar__link--icon">
+        <Icon />
+      </div>
+
+      <div className="sidebar__link--text">
+        {item.name}
+      </div>
+    </>
+  );
+
+  if (item.disabled) {
+    return (
+      <div className={className} aria-disabled="true">
+        {content}
+      </div>
+    );
+  }
+
+  if (!item.href) {
+    return (
+      <button type="button" className={className}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      className={className}
+      onClick={closeSidebar}
+      aria-current={isActive ? "page" : undefined}
+    >
+      {content}
+    </Link>
+  );
+}
+
+export default function Sidebar({ sidebarOpen, closeSidebar }) {
+  const pathname = usePathname();
+
+  return (
+    <aside
+      id="dashboard-sidebar"
+      className={`sidebar ${sidebarOpen ? "sidebar--open" : ""}`}
+    >
+      <div className="sidebar__logo">
+        <Link href="/" onClick={closeSidebar}>
+          <img
+            src="/assets/logo.png"
+            alt="Summarist"
+          />
+        </Link>
+      </div>
+
+      <div className="sidebar__wrapper">
+        <div className="sidebar__top">
+          {mainLinks.map((item) => (
+            <SidebarLink
+              key={item.name}
+              item={item}
+              pathname={pathname}
+              closeSidebar={closeSidebar}
+            />
+          ))}
+        </div>
+
+        <div className="sidebar__bottom">
+          {bottomLinks.map((item) => (
+            <SidebarLink
+            key={item.name}
+            item={item}
+            pathname={pathname}
+            closeSidebar={closeSidebar}
+          />
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
+}
