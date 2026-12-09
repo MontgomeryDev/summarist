@@ -541,3 +541,259 @@ button:disabled {
     display: none;
   }
 }
+/* DASHBOARD LAYOUT */
+
+.dashboard {
+  min-height: 100vh;
+}
+
+.dashboard__main {
+  margin-left: 200px;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.dashboard__content {
+  padding: 32px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #f7faf9;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar__logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__logo img {
+  width: 160px;
+  height: auto;
+}
+
+.sidebar__wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.sidebar__top {
+  padding-top: 24px;
+}
+
+.sidebar__link--wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: none;
+  border-left: 5px solid transparent;
+  background: transparent;
+  color: #032b41;
+  text-decoration: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.sidebar__link--wrapper:hover {
+  background-color: #e8ece9;
+}
+
+.sidebar__link--wrapper.sidebar__link--active {
+  border-left: 5px solid #2bd97c;
+}
+
+.sidebar__link--icon {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+}
+
+.sidebar__link--text {
+  font-size: 16px;
+}
+
+.sidebar__link--disabled {
+  color: #a0a9ad;
+  cursor: not-allowed;
+}
+
+.sidebar__link--disabled:hover {
+  background-color: transparent;
+}
+
+/* SEARCH BAR */
+
+.search {
+  height: 80px;
+  border-bottom: 1px solid #e1e7ea;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.search__wrapper {
+  max-width: 1070px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.search__content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.search__input--wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 340px;
+}
+
+.search__input {
+  width: 100%;
+  height: 40px;
+  padding: 0 48px 0 16px;
+  border: 2px solid #e1e7ea;
+  border-radius: 8px;
+  background-color: #f1f6f4;
+  color: #042330;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.search__input:focus {
+  border-color: #2bd97c;
+}
+
+.search__icon {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid #e1e7ea;
+  padding-left: 10px;
+  font-size: 24px;
+  color: #03314b;
+  pointer-events: none;
+}
+
+/* MOBILE DASHBOARD NAVIGATION */
+
+.search__menu--btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #032b41;
+  font-size: 28px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar__overlay {
+  display: none;
+}
+
+.dashboard__content {
+  max-width: 1070px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 300ms ease;
+    visibility: hidden;
+  }
+
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 95;
+  }
+
+  .dashboard__main {
+    margin-left: 0;
+  }
+
+  .dashboard__content {
+    padding: 24px 16px;
+  }
+
+  .search {
+    height: 64px;
+  }
+
+  .search__wrapper {
+    padding: 0 16px;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .search__menu--btn {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .search__content {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  .search__input--wrapper {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard__content {
+    padding: 20px 12px;
+  }
+
+  .search__wrapper {
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .search__input {
+    font-size: 14px;
+  }
+}
