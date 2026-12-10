@@ -2,6 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useDispatch, useSelector } from "react-redux";
+import { openModal } from "@/redux/slices/authSlice";
+import { logoutUser } from "@/services/auth";
+import { AiOutlineLogout } from "react-icons/ai";
 
 import {
   AiOutlineHome,
@@ -47,11 +51,7 @@ const bottomLinks = [
     name: "Help & Support",
     icon: AiOutlineQuestionCircle,
     disabled: true,
-  },
-  {
-    name: "Login",
-    icon: AiOutlineLogin,
-  },
+  }
 ];
 
 function SidebarLink({ item, pathname, closeSidebar }) {
@@ -104,6 +104,27 @@ function SidebarLink({ item, pathname, closeSidebar }) {
 
 export default function Sidebar({ sidebarOpen, closeSidebar }) {
   const pathname = usePathname();
+  const dispatch = useDispatch();
+
+const { user, loading } = useSelector(
+  (state) => state.auth
+);
+
+async function handleAuthClick() {
+  if (loading) return;
+
+  try {
+    if (user) {
+      await logoutUser();
+    } else {
+      dispatch(openModal("login"));
+    }
+
+    closeSidebar();
+  } catch (error) {
+    console.error("Authentication failed:", error);
+  }
+}
 
   return (
     <aside
@@ -140,6 +161,20 @@ export default function Sidebar({ sidebarOpen, closeSidebar }) {
             closeSidebar={closeSidebar}
           />
           ))}
+          <button
+            type="button"
+            className="sidebar__link--wrapper"
+            onClick={handleAuthClick}
+            disabled={loading}
+          >
+            <div className="sidebar__icon--wrapper">
+              {user ? <AiOutlineLogout /> : <AiOutlineLogin />}
+            </div>
+
+            <div className="sidebar__link--text">
+              {user ? "Logout" : "Login"}
+            </div>
+          </button>
         </div>
       </div>
     </aside>

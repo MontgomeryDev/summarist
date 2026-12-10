@@ -1,4 +1,10 @@
+"use client";
+
+import { useDispatch } from "react-redux";
+import { openModal } from "@/redux/slices/authSlice";
+
 export default function Navbar() {
+  const dispatch = useDispatch();
   return (
     <nav className="nav">
       <div className="nav__wrapper">
@@ -11,7 +17,7 @@ export default function Navbar() {
         </figure>
 
         <ul className="nav__list--wrapper">
-          <li className="nav__list nav__list--login">
+          <li className="nav__list nav__list--login" onClick={() => dispatch(openModal("login"))}>
             Login
           </li>
 

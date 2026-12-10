@@ -1,4 +1,10 @@
+"use client";
+
+import { useDispatch } from "react-redux";
+import { openModal } from "@/redux/slices/authSlice";
+
 export default function Landing() {
+  const dispatch = useDispatch();
   return (
     <section id="landing">
       <div className="container">
@@ -19,7 +25,10 @@ export default function Landing() {
                 and even people who don’t like to read.
               </div>
 
-              <button className="btn home__cta--btn">
+              <button
+                className="btn home__cta"
+                onClick={() => dispatch(openModal("login"))}
+              >
                 Login
               </button>
             </div>

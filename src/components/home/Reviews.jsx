@@ -1,3 +1,7 @@
+"use client";
+
+import { useDispatch } from "react-redux";
+import { openModal } from "@/redux/slices/authSlice";
 import { BsStarFill } from "react-icons/bs";
 
 const reviews = [
@@ -64,6 +68,7 @@ function ReviewCard({ name, body }) {
 }
 
 export default function Reviews() {
+  const dispatch = useDispatch();
   return (
     <section id="reviews">
       <div className="row">
@@ -83,7 +88,10 @@ export default function Reviews() {
           </div>
 
           <div className="reviews__btn--wrapper">
-            <button className="btn home__cta--btn">
+            <button
+              className="btn reviews__login--btn"
+              onClick={() => dispatch(openModal("login"))}
+            >
               Login
             </button>
           </div>

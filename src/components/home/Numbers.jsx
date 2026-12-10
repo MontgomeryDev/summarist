@@ -1,3 +1,7 @@
+"use client";
+
+import { useDispatch } from "react-redux";
+import { openModal } from "@/redux/slices/authSlice";
 import { BiCrown } from "react-icons/bi";
 import { BsStarFill, BsStarHalf } from "react-icons/bs";
 import { RiLeafLine } from "react-icons/ri";

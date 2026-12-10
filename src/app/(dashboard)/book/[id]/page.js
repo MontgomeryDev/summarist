@@ -4,6 +4,9 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { getBook } from "@/services/books";
 import BookDetailsSkeleton from "@/components/books/BookDetailsSkeleton";
+import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
+import { openModal } from "@/redux/slices/authSlice";
 
 import {
   AiOutlineStar,
@@ -16,7 +19,14 @@ import { BsHeadphones, BsMic } from "react-icons/bs";
 
 export default function BookPage() {
   const { id } = useParams();
+  const dispatch = useDispatch();
+  const router = useRouter();
 
+  const {
+    user,
+    subscription,
+    loading: authLoading,
+} = useSelector((state) => state.auth);
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -67,6 +77,26 @@ export default function BookPage() {
     return <div>Book not found.</div>;
   }
 
+  function handleBookAccess() {
+  if (authLoading || !book) return;
+
+  if (!user) {
+    dispatch(openModal("login"));
+    return;
+  }
+
+  const hasSubscription =
+    subscription === "premium" ||
+    subscription === "premium-plus";
+
+  if (book.subscriptionRequired && !hasSubscription) {
+    router.push("/choose-plan");
+    return;
+  }
+
+  router.push(`/player/${book.id}`);
+}
+
   return (
     <div className="book-page">
       <div className="book-page__top">
@@ -108,12 +138,16 @@ export default function BookPage() {
           </div>
 
           <div className="book-page__buttons">
-            <button className="book-page__btn">
+            <button className="book-page__btn"
+              onClick={handleBookAccess}
+              disabled={authLoading}>
               <AiOutlineBook />
               <span>Read</span>
             </button>
 
-            <button className="book-page__btn">
+            <button className="book-page__btn"
+              onClick={handleBookAccess}
+              disabled={authLoading}>
               <BsHeadphones />
               <span>Listen</span>
             </button>

@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./style.css";
+import StoreProvider from "@/components/providers/StoreProvider";
+import AuthListener from "@/components/providers/AuthListener";
+import AuthModal from "@/components/auth/AuthModal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +22,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+  <StoreProvider>
+  <AuthListener />
+  <AuthModal />
+  {children}
+</StoreProvider>
+</body>
     </html>
   );
 }
