@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AiOutlineStar } from "react-icons/ai";
+import BookDuration from "@/components/books/BookDuration";
 
 export default function BookCard({ book }) {
   return (
@@ -38,6 +39,7 @@ export default function BookCard({ book }) {
         <div className="book-card__rating">
           <AiOutlineStar />
           <span>{book.averageRating}</span>
+          <BookDuration audioLink={book.audioLink} showIcon={false}/>
         </div>
       </div>
     </Link>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BsFillPlayCircleFill } from "react-icons/bs";
+import BookDuration from "@/components/books/BookDuration";
 
 export default function SelectedBook({ book }) {
   if (!book) return null;
@@ -41,6 +42,10 @@ export default function SelectedBook({ book }) {
             <div className="selected__duration">
               <BsFillPlayCircleFill />
               <span>Listen</span>
+              <BookDuration
+                audioLink={book.audioLink}
+                showIcon={false}
+              />
             </div>
           </div>
         </div>

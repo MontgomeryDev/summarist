@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Skeleton from "@/components/ui/Skeleton";
+import BookDuration from "@/components/books/BookDuration";
 
 export default function SearchResults({
   results,
@@ -51,6 +52,7 @@ export default function SearchResults({
 
               <div className="search-result__author">
                 {book.author}
+                <BookDuration audioLink={book.audioLink} />
               </div>
             </div>
           </Link>

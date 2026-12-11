@@ -7,6 +7,7 @@ import BookDetailsSkeleton from "@/components/books/BookDetailsSkeleton";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { openModal } from "@/redux/slices/authSlice";
+import BookDuration from "@/components/books/BookDuration";
 
 import {
   AiOutlineStar,
@@ -40,6 +41,8 @@ export default function BookPage() {
         setError("");
 
         const data = await getBook(id);
+
+        console.log("Book API response:", data);
 
         if (!cancelled) {
           setBook(Array.isArray(data) ? data[0] : data);
@@ -123,7 +126,7 @@ export default function BookPage() {
 
             <div className="book-page__detail">
               <AiOutlineClockCircle />
-              <span>-- mins</span>
+              <BookDuration audioLink={book.audioLink} />
             </div>
 
             <div className="book-page__detail">
