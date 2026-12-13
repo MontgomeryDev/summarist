@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -15,8 +16,9 @@ export default function PlayerPage() {
 
   const {
     user,
-    subscription,
     loading: authLoading,
+    subscription,
+    subscriptionLoading,
   } = useSelector((state) => state.auth);
 
   const [book, setBook] = useState(null);
@@ -72,7 +74,7 @@ export default function PlayerPage() {
   }, [id, user, authLoading]);
 
   useEffect(() => {
-    if (authLoading) return;
+    if (authLoading || subscriptionLoading) return;
 
     if (!user) {
       dispatch(openModal("login"));
@@ -80,22 +82,25 @@ export default function PlayerPage() {
       return;
     }
 
-    if (
-      book?.subscriptionRequired &&
-      !hasSubscription
-    ) {
+    if (book?.subscriptionRequired && !hasSubscription) {
       router.replace("/choose-plan");
     }
   }, [
-    authLoading,
     user,
+    authLoading,
+    subscriptionLoading,
     book,
     hasSubscription,
-    dispatch,
     router,
+    dispatch,
   ]);
 
-  if (authLoading || !user || loading) {
+  if (
+    authLoading ||
+    subscriptionLoading ||
+    !user ||
+    loading
+  ) {
     return (
       <div className="player__skeleton">
         <Skeleton width="60%" height="32px" />
@@ -121,19 +126,19 @@ export default function PlayerPage() {
     return null;
   }
 
-return (
-  <section className="player">
-    <div className="player__content">
-      <h1 className="player__title">
-        {book.title}
-      </h1>
+  return (
+    <section className="player">
+      <div className="player__content">
+        <h1 className="player__title">
+          {book.title}
+        </h1>
 
-      <div className="player__summary">
-        {book.summary}
+        <div className="player__summary">
+          {book.summary}
+        </div>
       </div>
-    </div>
 
-    <AudioPlayer key={book.id} book={book} />
-  </section>
-);
+      <AudioPlayer key={book.id} book={book} />
+    </section>
+  );
 }

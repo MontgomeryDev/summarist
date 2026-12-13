@@ -24,10 +24,11 @@ export default function BookPage() {
   const router = useRouter();
 
   const {
-    user,
-    subscription,
-    loading: authLoading,
-} = useSelector((state) => state.auth);
+  user,
+  loading: authLoading,
+  subscription,
+  subscriptionLoading,
+  } = useSelector((state) => state.auth);
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -80,8 +81,10 @@ export default function BookPage() {
     return <div>Book not found.</div>;
   }
 
-  function handleBookAccess() {
-  if (authLoading || !book) return;
+function handleBookAccess() {
+  if (authLoading || subscriptionLoading || !book) {
+    return;
+  }
 
   if (!user) {
     dispatch(openModal("login"));
@@ -143,14 +146,14 @@ export default function BookPage() {
           <div className="book-page__buttons">
             <button className="book-page__btn"
               onClick={handleBookAccess}
-              disabled={authLoading}>
+              disabled={authLoading || subscriptionLoading}>
               <AiOutlineBook />
               <span>Read</span>
             </button>
 
             <button className="book-page__btn"
               onClick={handleBookAccess}
-              disabled={authLoading}>
+              disabled={authLoading || subscriptionLoading}>
               <BsHeadphones />
               <span>Listen</span>
             </button>
